@@ -1,38 +1,96 @@
-.App {
-  text-align: center;
+body {
+  background-color: #f0f2f5;
+  color: #333;
+  padding: 20px;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.app-container {
+  max-width: 1600px;
+  margin: 0 auto;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.viewers-container {
+  display: flex;
+  gap: 20px;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.image-viewer {
+  flex: 1;
+  background-color: #fff;
+  border: 2px dashed #ccc;
+  border-radius: 10px;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.3s, background-color 0.3s;
+  justify-content: space-between;
+}
+
+.image-viewer.dragging-over {
+  border-color: #0d6efd;
+  background-color: #e9f2ff;
+}
+
+.drop-prompt {
+  flex-grow: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  text-align: center;
+  color: #888;
+  min-height: 400px;
 }
 
-.App-link {
-  color: #61dafb;
+.image-display-area {
+  flex-grow: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px; /* 이미지 로딩 시 레이아웃 깨짐 방지 */
+  margin-bottom: 15px;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.image-display-area img {
+  max-width: 100%;
+  max-height: 50vh; /* 뷰포트 높이에 따라 최대 높이 제한 */
+  object-fit: contain;
+  border-radius: 5px;
+  border: 1px solid #dee2e6; /* 이미지 테두리 추가 */
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05); /* 은은한 그림자 효과 추가 */
+}
+
+.viewer-info {
+  background: #f8f9fa;
+  padding: 10px;
+  border-radius: 5px;
+  font-size: 0.9rem;
+  margin-bottom: 15px;
+  border: 1px solid #eee;
+  word-break: break-all; /* 긴 파일 이름이 깨지지 않도록 */
+}
+
+.viewer-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.viewer-controls .btn-group .btn {
+  margin: 0 3px; /* 개별 뷰어 버튼 좌우 마진 추가 */
+}
+
+.global-controller {
+  margin-top: 20px;
+  padding: 20px;
+  background-color: #fff;
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+}
+
+.global-controller .btn-group .btn {
+  margin: 0 5px; /* 버튼 좌우 마진 추가 */
 }
